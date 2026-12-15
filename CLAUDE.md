@@ -86,6 +86,7 @@ Guided is the known path: the editing playbook and its gates.
 | Film brief: reference study, concept panel, BRAND block, beats | `film-brief` |
 | Film engine: Blender build, UI texture, camera solve, synth sound | `film-engine` |
 | Film critic: judge rendered frames, ranked defects, local fixes | `film-critic` |
+| Layout heads-up: eye line, text band, image slots, platform buttons | `layout-check` |
 | Put finals in the outbox | `deliver` |
 | HTML compositions and media timing | `hyperframes` |
 | Preview, lint, render, transcribe | `hyperframes-cli` |
