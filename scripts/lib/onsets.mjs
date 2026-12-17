@@ -54,3 +54,10 @@ export function nearestOnset(onsets, t, window) {
   for (const o of onsets) if (Math.abs(o - t) <= window && (best === null || Math.abs(o - t) < Math.abs(best - t))) best = o;
   return best;
 }
+
+export function cueTiming(onsets, cueStart, heardStart, tol, snap = 0.2) {
+  if (heardStart == null) return { onset: null, delta: null, flag: null };
+  const onset = nearestOnset(onsets, heardStart, snap) ?? heardStart;
+  const delta = +(onset - cueStart).toFixed(3);
+  return { onset, delta, flag: delta > tol ? 'LATE' : delta < -tol ? 'EARLY' : null };
+}

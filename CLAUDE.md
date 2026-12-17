@@ -150,4 +150,6 @@ Visual proof is a reviewed render; lint is a structure check. Caption timing
 is measured, never estimated: `node scripts/align-captions.mjs <project> --srt <srt>`
 snaps every caption to the voice onset in the waveform; Whisper times are for
 words only. The ear is `node scripts/hearing-check.mjs <project>`: run it on
-the final before `deliver`, and fix every MISMATCH and CUT_IN_WORD it reports.
+the final before `deliver`, and fix every MISMATCH, CUT_IN_WORD, LATE and EARLY it
+reports. Its ear is Scribe (measured word times, a few cents a reel), Whisper
+without a key; under Whisper it does not judge timing.

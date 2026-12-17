@@ -69,8 +69,13 @@ the nearest onset within 0.6 s, frame-exact. Whisper word times are estimates
 spread across a chunk and are never used for timing.
 
 `node scripts/hearing-check.mjs <project-id>` re-transcribes the final render
-with local Whisper, aligns the words to the SRT, flags captions that do not
+with Scribe (`--via api`, or `--from` with MCP words; local Whisper when no key
+is set), aligns the words to the SRT, flags captions that do not
 match what was said (MISMATCH), captions with no speech under them (SILENT),
 cuts that land inside a word (CUT_IN_WORD), and reports loudness. It writes
-`HEARING.md` in the project and exits 1 on FAIL. Timing is judged against the
-measured onsets, not against Whisper.
+`HEARING.md` in the project and exits 1 on FAIL. Timing is judged per cue
+against the heard first word of that cue: its transcript start, snapped to a
+measured onset within 0.2 s when one exists. The nearest onset to the cue
+itself is not used, because in connected speech onsets come every 0.3-0.6 s and
+a cue 0.5 s off still finds one; a word after a short dip has no onset at all. Whisper word times drift up to
+1 s, so under Whisper timing is reported but not judged.
