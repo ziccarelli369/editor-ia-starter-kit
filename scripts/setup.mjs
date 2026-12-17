@@ -37,6 +37,7 @@ ok(`idioma del agente: ${config.language} · idioma del metraje: ${config.transc
 const brands = readdirSync(join(root, 'brands'), { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== '_template').map(d => d.name);
 brands.length ? ok(`marcas: ${brands.join(', ')}`) : console.log('  opc.   sin marcas todavía: el agente crea la primera en tu primer /new-video');
 
+existsSync(join(root, '.venv-rea')) ? ok('rea-video (ingeniería inversa de estilos)') : console.log('  opc.   ingeniería inversa de estilos (reverse-engineer-style): necesita Python 3.10+ → npm run rea:install');
 if (!process.argv.includes('--film')) console.log('  opc.   película 3D (character-film): opcional; necesita Blender 5.x con GPU y Python 3.10+ → npm run setup -- --film');
 else {
   console.log('\npelícula 3D (character-film) · film doctor\n');

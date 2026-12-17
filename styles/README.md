@@ -7,5 +7,6 @@ cut"; a brand is "what it looks like". Any brand can use any style.
 - `core/`: the ones you trust. Promote by hand: `git mv styles/drafts/<slug> styles/core/<slug>`.
 
 Each style folder holds `SKILL.md` (the rules), `style.json` (the numbers),
-`ledger.md` (every claim marked observed / inferred / unknown) and `analysis/`.
+`ledger.md` (every claim marked observed / inferred / unknown) and `analysis/`
+(the rea-video breakdown; git-ignored because it holds the reference's frames).
 Use a style with the `apply-style` skill.
