@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export function parseSrt(text) {
   return text.replace(/\r/g, '').trim().split(/\n\n+/).map((block) => {
@@ -49,7 +51,7 @@ export function scoreCaptions(truth, cues, window = 0.5) {
   };
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [srt, breakdown] = process.argv.slice(2);
   if (!srt || !breakdown) {
     console.error('usage: node captions.mjs <truth.srt> <rea breakdown.json>');

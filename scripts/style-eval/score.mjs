@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export function matchCuts(truth, pred, tol) {
   const used = new Set();
@@ -88,4 +89,4 @@ function main() {
   console.table(byProject);
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
