@@ -21,6 +21,8 @@
     "preflight": "node scripts/preflight.mjs",
     "setup": "node scripts/setup.mjs",
     "film:install": "node scripts/film-install.mjs",
+    "rea:install": "node scripts/rea-install.mjs",
+    "style-from-rea": "node scripts/style-from-rea.mjs",
     "unlock": "node scripts/unlock.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check-kit.mjs",

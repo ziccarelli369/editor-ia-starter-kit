@@ -31,7 +31,9 @@ inferred row.
 | `hook.first_cut_s`, `hook.text_on_screen_s` | the opening |
 | `captions` | words per chunk, position, highlight (guided keeps the playbook box and size) |
 | `transitions` | the allowed moves, this list only |
-| `sound` | music presence, SFX density, where hits land |
+| `sound` | music presence, BPM, cuts on the beat, SFX density, where hits land |
+| `edl` | the reference's cut positions and transition kinds, as a rhythm to follow, not to copy |
+| `remake` | which kit path builds each kind of shot |
 
 Precedence: brief over brand, brand over style. Name each rule you dropped and
 why.

@@ -8,6 +8,8 @@
 node_modules/
 # The film studio's Python venv (numpy, scipy, pedalboard, Pillow) and Blender scene files.
 .venv/
+# rea-video, the reverse-engineering engine (npm run rea:install).
+.venv-rea/
 *.blend
 *.blend1
 # Your material never goes in the repo: only the structure does.
@@ -25,6 +27,8 @@ brands/*
 !brands/_template/
 styles/drafts/*
 !styles/drafts/.gitkeep
+# A style's analysis holds frames and audio of someone else's video: it never goes in the repo.
+styles/*/*/analysis/
 music/*
 !music/README.md
 renders/
