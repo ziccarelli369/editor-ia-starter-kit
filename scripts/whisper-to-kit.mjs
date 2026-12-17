@@ -15,6 +15,6 @@ const words = list
   .map(w => ({ text: w.text, start: w.start, end: w.end, type: 'word' }));
 if (!words.length) throw new Error('No timed words found');
 const duration = di >= 0 ? Number(args[di + 1]) : Math.round((words.at(-1).end + 0.5) * 100) / 100;
-const out = { language_code: raw.language ?? 'auto', audio_duration_secs: duration, text: words.map(w => w.text).join(' '), words };
+const out = { source: 'whisper', language_code: raw.language ?? 'auto', audio_duration_secs: duration, text: words.map(w => w.text).join(' '), words };
 writeFileSync(output, JSON.stringify(out, null, 2) + '\n');
 console.log(`${words.length} words -> ${output} (${duration}s)`);

@@ -57,6 +57,11 @@ With the API, `npm run transcribe -- <video> --via api` runs Scribe directly.
 `access` other than `api`, the script stops and names both routes, so it never
 charges on its own.
 
+The hearing check is the one exception: the user chose Scribe as its ear by
+default. It runs `--via api` (a few cents per reel), or takes MCP words with
+`--from`; with no key it falls back to Whisper and reports caption timing
+without judging it.
+
 ## Voice and sound effects through the MCP
 
 1. Voice: `creative_list_voices` with `languages`, then `creative_generate_speech`.
