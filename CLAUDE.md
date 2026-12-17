@@ -86,6 +86,7 @@ Guided is the known path: the editing playbook and its gates.
 | Film brief: reference study, concept panel, BRAND block, beats | `film-brief` |
 | Film engine: Blender build, UI texture, camera solve, synth sound | `film-engine` |
 | Film critic: judge rendered frames, ranked defects, local fixes | `film-critic` |
+| Layout heads-up: eye line, text band, image slots, platform buttons | `layout-check` |
 | Put finals in the outbox | `deliver` |
 | HTML compositions and media timing | `hyperframes` |
 | Preview, lint, render, transcribe | `hyperframes-cli` |
@@ -101,8 +102,10 @@ the kit's defaults.
 
 Transcription: `npm run transcribe -- <video>` (local Whisper; picks the model
 and language from `transcription.languages` and writes the `raw.json` shape the
-cutting tools read). `provider: elevenlabs` switches to `npm run transcribe:elevenlabs`. Without
-`ELEVENLABS_API_KEY` or `KIE_API_KEY`, sound, music, stills and B-roll are
+cutting tools read). `provider: elevenlabs` switches to Scribe.
+ElevenLabs goes through its MCP when connected, else the API key:
+`elevenlabs.access` and `docs/ELEVENLABS.md` set the route for every job. Without
+ElevenLabs (no MCP, no `ELEVENLABS_API_KEY`) or `KIE_API_KEY`, sound, music, stills and B-roll are
 motion graphics you design in HyperFrames; say so when you fall back.
 Analysis and rendering run on the user's machine; speed depends on its CPU,
 ffmpeg and Chrome.
