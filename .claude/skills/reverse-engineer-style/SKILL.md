@@ -70,10 +70,10 @@ these limits, measured on the kit's own renders with known EDLs:
 | Measure | How far to trust it |
 | --- | --- |
 | Cuts | F1 0.95, also after recompression. A white flash or a punch zoom can show as a cut: check every cut that sits on a flash. |
-| Transitions | Without the survey, crossfades get merged into one shot. With it, all were found on the hardest reel. |
+| Transitions | Without the survey, crossfades get merged into one shot. A blind survey raised cut F1 from 0.85 to 0.94; on a crossfade reel from 0.40 to 0.94. A flash or fog join can come out as two cuts 0.1 s apart: merge them. |
 | Captions | 75–90% of lines read; onsets within about 60 ms. OCR drops accents and joins words: the text is a hint, not a quote. |
 | SFX | A detected hit is real 97% of the time, but half the hits are missed. "No SFX here" is `unknown`, never observed. |
-| How shots were made | Only after review. Motion graphics with a 3D look stay ambiguous; write both options. |
+| How shots were made | Only after review: a blind review raised the share labeled right from 54% to 79% of the duration. Wireframe motion graphics stay "3D" when the tool's margin is wide, even if you say code render; write both options in the ledger. |
 
 **Style SKILL.md.** Frontmatter: `name: style-<slug>`, and a `description` with
 the triggers for when this style fits. Body: 8 to 15 one-sentence rules, each
