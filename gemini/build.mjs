@@ -33,6 +33,7 @@ const PHRASES = [
   [/Opus 5\.5/g, 'the pro model'],
   [/Haiku(?: 5\.5)?(\s+)subagents/g, 'Flash-tier$1subagents'],
   [/the Edit tool/g, 'your file-edit tool'],
+  [/--by claude\b/g, '--by gemini'],
   [/browser pane/g, 'browser'],
 ];
 const NAMES_SOURCE = [/^README\.md$/, /^docs\/EXPERTO\.md$/, /^MIRROR\.txt$/, /\.py$/];
