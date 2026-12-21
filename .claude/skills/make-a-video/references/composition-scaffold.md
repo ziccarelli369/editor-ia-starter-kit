@@ -134,7 +134,7 @@ Captions go OUTSIDE the master composition `<div>` in `index.html`, each with `d
 </style>
 ```
 
-Central control, zero coupling to scene timelines. MOTION_PHILOSOPHY §3.13.
+Central control, zero coupling to scene timelines. MOTION_PHILOSOPHY §3.8.
 
 ---
 

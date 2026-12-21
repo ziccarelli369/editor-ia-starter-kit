@@ -82,10 +82,10 @@ Every visible element must have continuous motion. A still image on a still back
 Check the storyboard's transition specification for this beat:
 
 - **CSS transition**: implement the exit animation (e.g., `y:-150, blur:30px, 0.33s power2.in`). The next composition handles its own entry.
-- **Shader transition**: no exit animation needed — the shader handles the blend. Read `skills/hyperframes/references/transitions/shader-setup.md` for the full WebGL boilerplate and `skills/hyperframes/references/transitions/shader-transitions.md` for the fragment shader. Copy the FULL boilerplate — a simplified version produces black screens.
+- **Shader transition**: no exit animation needed — the shader handles the blend. Use the npm package `@hyperframes/shader-transitions` (not installed by default). It handles setup, capture and WebGL init: read its source for the shaders and the API, and do not copy raw GLSL.
 - **Hard cut**: no exit animation. The scene simply ends.
 
-For all CSS transition types and their GSAP implementations, read `skills/hyperframes/references/transitions/catalog.md`.
+For all CSS transition types and their GSAP implementations, read `.claude/skills/hyperframes/references/transitions/catalog.md`.
 
 ### 7. Asset cross-reference
 
@@ -114,10 +114,10 @@ After building the composition, check WITH ACTUAL CODE:
 - [ ] Timeline registered: `window.__timelines["comp-id"] = tl`
 - [ ] Colors match DESIGN.md exactly (paste the HEX value, don't approximate)
 
-**If `skills/hyperframes-animation-map/` is installed**, run it:
+**If the npm package `@hyperframes/producer` is installed**, run the animation map:
 
 ```bash
-node skills/hyperframes-animation-map/scripts/animation-map.mjs <composition-dir>
+node .claude/skills/hyperframes/scripts/animation-map.mjs <composition-dir>
 ```
 
 Read the summaries. Fix every flag: offscreen, collision, invisible, pacing issues.

@@ -2,15 +2,15 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let errors = 0;
 const fail = message => { console.error(message); errors++; };
-const ignore = new Set(['node_modules', '.git', '.venv', '.venv-rea', 'video-projects', 'inbox', 'outbox', 'staging', 'tmp', 'archives', 'renders']);
+const ignore = new Set(['node_modules', '.git', '.venv', '.venv-rea', 'video-projects', 'inbox', 'outbox', 'staging', 'tmp', 'archives', 'renders', 'worktrees']);
 function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => ignore.has(e.name) || e.name === '.env' ? [] : e.isDirectory() ? walk(join(dir,e.name)) : [join(dir,e.name)]); }
 const files = walk(root);
 // No media ships with the kit.
-const publicMedia = new Set(['gemini/overlay/docs/tutorial/tutorial-instalacion-video.mp4']);
+const publicMedia = new Set(['gemini/overlay/docs/tutorial/tutorial-instalacion-video.mp4', 'docs/tutorial/tutorial-instalacion-video.mp4']);
 // Every skill named in the CLAUDE.md map must exist.
 const guide = readFileSync(join(root,'CLAUDE.md'),'utf8');
 for (const m of guide.matchAll(/\| `([a-z0-9-]+)` \|/g)) if (!existsSync(join(root,'.claude/skills',m[1],'SKILL.md'))) fail(`CLAUDE.md maps to a missing skill: ${m[1]}`);
@@ -40,6 +40,15 @@ for (const style of registry.styles) for (const card of style.cards) {
   }
 }
 if (cards !== registry.cardCount) fail('Registry count is stale');
+const syntax = new Map();
+const scripts = files.filter(p => /\.(mjs|js)$/.test(p));
+const checkSyntax = p => new Promise((done, failed) => {
+  const child = spawn(process.execPath, ['--check', p], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', d => { stderr += d; });
+  child.on('error', failed).on('close', status => { syntax.set(p, { status, stderr }); done(); });
+});
+await Promise.all(Array.from({ length: 4 }, async () => { while (scripts.length) await checkSyntax(scripts.shift()); }));
 for (const p of files) {
   const rel = relative(root,p).replaceAll('\\','/');
   if (/\.(mp4|mov|wav|mp3|m4a|zip|pyc|pem|key)$/i.test(p) && !publicMedia.has(rel)) fail(`Private/binary material in distribution: ${rel}`);
@@ -49,10 +58,7 @@ for (const p of files) {
   // Report locations, never the value of a suspected credential.
   if (/(?:sk-[A-Za-z0-9]{20,}|gh[pous]_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)/.test(text)) fail(`Possible credential: ${rel}`);
   if (/(?:[A-Z]:[\\/](?:Users|home)[\\/]|\/Users\/|\/home\/[a-z])/.test(text)) fail(`Machine-specific path: ${rel}`);
-  if (/\.(mjs|js)$/.test(p)) {
-    const check=spawnSync(process.execPath,['--check',p],{encoding:'utf8'});
-    if(check.status !== 0) fail(`Syntax error: ${rel}\n${check.stderr}`);
-  }
+  if (syntax.has(p) && syntax.get(p).status !== 0) fail(`Syntax error: ${rel}\n${syntax.get(p).stderr}`);
   if (p.endsWith('SKILL.md')) {
     if (!/^---\r?\nname: [a-z0-9-]+\r?\ndescription: [\s\S]+?\r?\n---/.test(text)) fail(`Invalid skill frontmatter: ${rel}`);
     for(const m of text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {

@@ -27,7 +27,7 @@ This skill runs the gates and the rounds between them.
 
 Two kinds of work, two models (`kit.config.json` `models`):
 
-- **Taste** goes to the design model (Opus 5.5): the brief, the app design,
+- **Taste** goes to the design model (Opus): the brief, the app design,
   the result, the hero, the look, the motion, the camera, the sound, every
   critic verdict and every ruling.
 - **Engine** goes to the engineer model: engine code, scene assembly, checker
