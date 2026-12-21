@@ -52,9 +52,9 @@ Keep secrets and private media out of the kit's examples and styles.
 
 ## 3. Models
 
-Claude Opus 5.5 owns taste: story, cuts, graphics, sound.
+Claude Opus owns taste: story, cuts, graphics, sound.
 Profile `solo` (default): one Opus agent does everything.
-Profile `team`: Opus orchestrates and decides; Claude Haiku 5.5 subagents run
+Profile `team`: Opus orchestrates and decides; Claude Haiku subagents run
 mechanical parallel work only (transcripts, probes, validators, contact sheets).
 Switch to `team` when the user says usage is low. Fable is outside this kit,
 with one exception: in `character-film` the engineer model (`models.engineer`)

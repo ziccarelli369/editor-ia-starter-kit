@@ -105,8 +105,8 @@ Película 3D, solo si la quieres:
 `kit.config.json`:
 
 - `language`: idioma en que te habla el agente. `es` por defecto.
-- `models.profile`: `solo` (un agente Opus 5.5 hace todo) o `team` (Opus dirige y
-  diseña, Haiku 5.5 hace el trabajo mecánico en paralelo, más barato).
+- `models.profile`: `solo` (un agente Opus hace todo) o `team` (Opus dirige y
+  diseña, Haiku hace el trabajo mecánico en paralelo, más barato).
 - `models.engineer`: solo para la película 3D. Ver "Película 3D: lo que cuesta".
 - `transcription.languages`: idioma de tus grabaciones, `["es"]`, `["en"]` o las dos.
 - `transcription.provider`: `whisper` (local, gratis) o `elevenlabs`.
@@ -133,10 +133,10 @@ otros números.
 - Disco: la carpeta del proyecto llegó a 5,2 GB.
 - Rondas de revisión: de 2 a 3,5 horas cada una, con los renders. La película
   llevó 4 rondas y un pase de pulido.
-- Modelos: Opus 5.5 toma cada decisión de gusto. El modelo ingeniero
-  (`models.engineer` en `kit.config.json`, Fable 5.1 por defecto) escribe el
+- Modelos: Opus toma cada decisión de gusto. El modelo ingeniero
+  (`models.engineer` en `kit.config.json`, Fable por defecto) escribe el
   código del motor. Si tu plan no incluye Fable, pon `models.engineer` en
-  `claude-opus-5-5`.
+  `opus`.
 
 ### Lo que el kit nunca hace
 
@@ -268,8 +268,8 @@ Then open Claude Code in this folder and type `/onboard` once. Read
 `kit.config.json`:
 
 - `language`: the language the agent speaks to you. `es` by default.
-- `models.profile`: `solo` (one Opus 5.5 agent does everything) or `team` (Opus
-  directs and designs, Haiku 5.5 does the mechanical work in parallel, cheaper).
+- `models.profile`: `solo` (one Opus agent does everything) or `team` (Opus
+  directs and designs, Haiku does the mechanical work in parallel, cheaper).
 - `models.engineer`: only for the 3D film. See "3D character film: what it takes".
 - `transcription.languages`: the language of your footage, `["es"]`, `["en"]` or both.
 - `transcription.provider`: `whisper` (local, free) or `elevenlabs`.
@@ -296,10 +296,10 @@ give other numbers.
 - Disk: the project folder reached 5.2 GB.
 - Review rounds: 2 to 3.5 hours each, renders included. The film took 4 rounds
   and a polish pass.
-- Models: Opus 5.5 makes every taste decision. The engineer model
-  (`models.engineer` in `kit.config.json`, Fable 5.1 by default) writes the
+- Models: Opus makes every taste decision. The engineer model
+  (`models.engineer` in `kit.config.json`, Fable by default) writes the
   engine code. If your plan has no Fable, set `models.engineer` to
-  `claude-opus-5-5`.
+  `opus`.
 
 ### What the kit never does
 

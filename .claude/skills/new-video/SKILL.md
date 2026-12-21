@@ -87,6 +87,6 @@ Every route ends in `deliver`.
 
 ## Team profile
 
-When `models.profile` is `team`, you (Opus) decide and design. Haiku 5.5
+When `models.profile` is `team`, you (Opus) decide and design. Haiku
 subagents take mechanical jobs only: transcription runs, ffprobe, validators,
 contact sheets, file moves.
