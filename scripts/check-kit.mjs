@@ -10,7 +10,7 @@ const ignore = new Set(['node_modules', '.git', '.venv', '.venv-rea', 'video-pro
 function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(e => ignore.has(e.name) || e.name === '.env' ? [] : e.isDirectory() ? walk(join(dir,e.name)) : [join(dir,e.name)]); }
 const files = walk(root);
 // No media ships with the kit.
-const publicMedia = new Set(['gemini/overlay/docs/tutorial/tutorial-instalacion-video.mp4']);
+const publicMedia = new Set(['gemini/overlay/docs/tutorial/tutorial-instalacion-video.mp4', 'docs/tutorial/tutorial-instalacion-video.mp4']);
 // Every skill named in the CLAUDE.md map must exist.
 const guide = readFileSync(join(root,'CLAUDE.md'),'utf8');
 for (const m of guide.matchAll(/\| `([a-z0-9-]+)` \|/g)) if (!existsSync(join(root,'.claude/skills',m[1],'SKILL.md'))) fail(`CLAUDE.md maps to a missing skill: ${m[1]}`);
