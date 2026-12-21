@@ -193,7 +193,7 @@ Video must be `muted playsinline`. Audio is always a separate `<audio>` element:
 - Register every timeline: `window.__timelines["<composition-id>"] = tl`
 - Framework auto-nests sub-timelines — do NOT manually add them
 - Duration comes from `data-duration`, not from GSAP timeline length
-- Never create empty tweens to set duration
+- Never create empty tweens to set duration, except the anchor tween that ends a sub-composition timeline (MOTION_PHILOSOPHY Law 11)
 
 ## Rules (Non-Negotiable)
 
