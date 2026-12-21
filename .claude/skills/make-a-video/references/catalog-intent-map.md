@@ -6,7 +6,7 @@ Used by `/make-a-video` Gate 5. Translates beginner language into `npx hyperfram
 
 | User says… | Install |
 |---|---|
-| "title card / opener / kinetic type" | hand-build — registry has no kinetic-type block; see MOTION_PHILOSOPHY §3.3 |
+| "title card / opener / kinetic type" | hand-build — registry has no kinetic-type block; see MOTION_PHILOSOPHY §2.2 |
 | "logo reveal / outro / final card" | `logo-outro` |
 | "film grain / texture on everything" | `grain-overlay` (component) |
 | "shimmer on my logo / light glint" | `shimmer-sweep` (component) |
@@ -15,7 +15,7 @@ Used by `/make-a-video` Gate 5. Translates beginner language into `npx hyperfram
 | "cinematic transition / premium morph" | `cross-warp-morph` · `swirl-vortex` |
 | "act break / dramatic flash" | `flash-through-white` · `light-leak` |
 | "zoom-through text" | `cinematic-zoom` |
-| "color change on same scene" | `chromatic-radial-split` — or hand-build the CSS-variable recolor in MOTION_PHILOSOPHY §3.5 |
+| "color change on same scene" | `chromatic-radial-split` — or hand-build the CSS-variable recolor in MOTION_PHILOSOPHY §3.3 |
 | "phone showcase / mobile demo" | `app-showcase` |
 | "3D UI reveal / perspective product" | `ui-3d-reveal` |
 | "macOS notification popup" | `macos-notification` |

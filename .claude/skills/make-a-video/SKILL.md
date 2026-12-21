@@ -110,7 +110,7 @@ IIFE GSAP timeline registered on `window.__timelines`, and the anchor tween
   `html, body` CSS under `[data-composition-id="..."]`.
 - Apply only the palette, fonts and logo in `style-profile.md`.
 - Make render logic deterministic: seeded hashes for every random value, and
-  all data inlined before render (MOTION_PHILOSOPHY §3.10).
+  all data inlined before render (MOTION_PHILOSOPHY §3.6).
 - On a 9:16 face-cam build, see the vertical face-cam section of the scaffold.
 
 **Bound:** one file per storyboard beat, each with the anchor tween.

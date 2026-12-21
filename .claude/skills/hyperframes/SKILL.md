@@ -297,7 +297,7 @@ Use `--no-contrast` to skip if iterating rapidly and you'll check later.
 
 ### Animation Map
 
-After authoring animations, run the animation map to verify choreography:
+After authoring animations, run the animation map to verify choreography. It needs the npm package `@hyperframes/producer`, which the kit does not install:
 
 ```bash
 node .claude/skills/hyperframes/scripts/animation-map.mjs <composition-dir> \
