@@ -135,8 +135,8 @@ round 1 and before each director note. The short form:
 
 For a film project, `node scripts/preflight.mjs video-projects/<id>` runs the machine check
 and the build dry run (the stale steps). `hyperframes lint`,
-`hearing-check` and `av-sync-check` check HyperFrames and
-speech, so they do not apply. `align-captions` applies to a voiced film only. Name them in a "Kit checks that do not apply"
+`align-captions`, `hearing-check` and `av-sync-check` check HyperFrames and
+speech, so they do not apply. Name them in a "Kit checks that do not apply"
 section of `VERIFY.md`. The replacements: the UI contract, the result contact
 sheet, the model check, `stills.json`, the sound check and `verify_final.py`.
 

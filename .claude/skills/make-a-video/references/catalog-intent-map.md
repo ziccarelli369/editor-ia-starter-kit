@@ -52,12 +52,13 @@ For the full catalog browse live with `npx hyperframes catalog --type block` and
    - Do the same for any other un-scoped global rule
 4. **Wire into `index.html`:**
    ```html
-   <template
+   <div
+     id="<block-id>-host"
      data-composition-id="<block-id>"
      data-composition-src="compositions/<block-name>.html"
      data-start="..."
      data-duration="..."
-     data-track-index="..."></template>
+     data-track-index="..."></div>
    ```
 5. **Apply the user's palette.** Most blocks accept CSS variables at the top of the file — find them and override with the user's hex codes from `style-profile.md`.
 
