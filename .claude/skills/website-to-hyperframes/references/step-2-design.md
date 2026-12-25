@@ -69,7 +69,7 @@ For each, note the distinctive visual treatment (border-radius, spacing, hover b
 - Name components by what you see in the screenshot, not generic terms.
 - Keep it under 100 lines. This is a cheat sheet, not a design system document.
 - No "Style Prompt" section — the storyboard handles creative direction.
-- No "Assets" section — `asset-descriptions.md` already covers this.
+- No "Assets" section — the Assets table in `site-capture.md` already covers this.
 - No "Motion" section — the storyboard specifies motion per-beat.
 
 ## Example

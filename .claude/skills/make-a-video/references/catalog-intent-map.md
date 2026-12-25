@@ -53,6 +53,7 @@ For the full catalog browse live with `npx hyperframes catalog --type block` and
 4. **Wire into `index.html`:**
    ```html
    <template
+     data-composition-id="<block-id>"
      data-composition-src="compositions/<block-name>.html"
      data-start="..."
      data-duration="..."

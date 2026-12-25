@@ -17,7 +17,7 @@ Save as `STORYBOARD.md` in the project directory.
 Every STORYBOARD.md starts with global settings:
 
 ```markdown
-**Format:** 1920×1080
+**Format:** [width×height from the project's `meta.json`]
 **Audio:** [TTS provider] voiceover + underscore + SFX
 **VO direction:** [voice character — e.g., "mid-age male, calm confident delivery,
 Apple keynote register — economy of words, silence between sentences is a feature"]

@@ -94,6 +94,7 @@ One persistent composition, bottom layer, full video duration.
 In `index.html`:
 ```html
 <template
+  data-composition-id="ambient-bg"
   data-composition-src="compositions/ambient-bg.html"
   data-start="0"
   data-duration="<total-seconds>"

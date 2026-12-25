@@ -8,7 +8,7 @@
 - **[techniques.md](techniques.md)** — code patterns for the 10 visual techniques. When the storyboard says "SVG path drawing" or "per-word kinetic typography" — read the code pattern from this file and adapt it.
 - **transcript.json** — word-level timestamps that drive scene durations.
 
-**Split the work: spawn a sub-agent for each beat.** By this step your context is full of captured data, DESIGN.md, SCRIPT, STORYBOARD, and transcript. Building compositions on top of all that means the detailed rules below compete with thousands of tokens of prior work. Each sub-agent gets a fresh context focused on one beat — dramatically better output.
+**Build one beat at a time, yourself.** `CLAUDE.md` section 3 keeps design work with the lead agent in both profiles. When your context is too full to hold the rules below, give a beat to a sub-agent on the design model and brief it as follows.
 
 **How to dispatch each sub-agent:**
 
@@ -51,7 +51,7 @@ Know the mood, visual description, assets, animation choreography, transition, a
 
 Position every element where it should be at its **most visible moment** — the frame where everything is fully entered and correctly placed. Write this as static HTML+CSS. No GSAP yet.
 
-This is the "Layout Before Animation" principle from the compose skill. The CSS position is the ground truth. Animations describe the journey to and from it.
+This is the "Layout Before Animation" principle from the `hyperframes` skill. The CSS position is the ground truth. Animations describe the journey to and from it.
 
 ### 3. Verify the static layout
 

@@ -14,7 +14,7 @@ Used by `/make-a-video` Gate 5. Generates `<project-folder>/STORYBOARD.md` — t
 ## Act structure
 
 - **Act 1 (0 → ≈20%):** hook — grab attention in the first 1–2 seconds
-- **Act 2 (≈20% → ≈75%):** body — one idea per beat, 1–2 second scenes
+- **Act 2 (≈20% → ≈75%):** body — one idea per beat, scene length from the brief's pacing tier
 - **Act 3 (≈75% → end):** payoff + outro with 4–6 second hold
 
 ## Timing table
@@ -122,7 +122,7 @@ Used by `/make-a-video` Gate 5. Generates `<project-folder>/STORYBOARD.md` — t
 
 ## Rules the storyboard enforces
 
-1. **Every beat ≤ 2 seconds** unless it's the hero moment or outro.
+1. **Every beat fits the brief's pacing tier** (kinetic 1–2s · balanced 2–3s · relaxed 3–5s) unless it's the hero moment or outro.
 2. **Every transition has a name and a duration** — no "and then we cut to the next scene" hand-waving.
 3. **Every beat names its eases** (at least entry + exit). Don't let every beat default to `power2.out`.
 4. **The outro holds 4–6 seconds.** No exceptions.

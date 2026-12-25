@@ -100,9 +100,10 @@ Before creative work read `MOTION_PHILOSOPHY.md`, the brand's `DESIGN.md` and
 the project's `DESIGN.md`. The brief wins over the brand; the brand wins over
 the kit's defaults.
 
-Transcription: `npm run transcribe -- <video>` (local Whisper; picks the model
-and language from `transcription.languages` and writes the `raw.json` shape the
-cutting tools read). `provider: elevenlabs` switches to Scribe.
+Transcription: `npm run transcribe -- <video>` runs the provider in
+`kit.config.json`: `whisper` is local and free; `elevenlabs` (Scribe) uploads the
+audio and spends credits, so it is a paid call (section 5). It takes the language
+from `transcription.languages` and writes the `raw.json` shape the cutting tools read.
 ElevenLabs goes through its MCP when connected, else the API key:
 `elevenlabs.access` and `docs/ELEVENLABS.md` set the route for every job. Without
 ElevenLabs (no MCP, no `ELEVENLABS_API_KEY`) or `KIE_API_KEY`, sound, music, stills and B-roll are

@@ -28,7 +28,7 @@ npx hyperframes snapshot <project-dir> --at 2.9,10.4,18.7,23.9
 
 This renders one frame per beat at the moment when content is most visible. Use timestamps where the most content is on screen — usually 60-70% into each beat, after entrances finish but before exits start.
 
-**View every snapshot image carefully.** Don't glance and move on. For each frame, check:
+**View every snapshot image.** For each frame, check:
 
 **Visibility:**
 

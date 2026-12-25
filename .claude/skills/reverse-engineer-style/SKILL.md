@@ -125,7 +125,7 @@ Ask: **save as is, or make a lookalike to check it?**
   Fix the render or the rule, then ask **keep or kill**. Keep: `tested: true`.
   Kill: delete `styles/drafts/<slug>/` and say which rules failed.
 
-Promotion to `styles/core/` is the user's `git mv`.
+Promotion to `styles/core/` is the user's step: `mv` the folder, then `git add` it (drafts are git-ignored).
 
 ## Do not
 
