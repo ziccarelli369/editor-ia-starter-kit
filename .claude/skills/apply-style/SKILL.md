@@ -43,5 +43,5 @@ Done when `plan.json` or `DESIGN.md` carries every row above.
 ## 4. Drafts
 
 A `styles/drafts/` style has had one test render at most; say so. After the
-project, offer promotion: `git mv styles/drafts/<slug> styles/core/<slug>`,
+project, offer promotion: `mv styles/drafts/<slug> styles/core/<slug>`, then `git add styles/core/<slug>` (drafts are git-ignored),
 run by the user.

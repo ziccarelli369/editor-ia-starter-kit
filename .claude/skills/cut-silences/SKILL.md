@@ -11,13 +11,13 @@ All paths below are in the project folder `video-projects/<yyyy-mm-dd>-<slug>/as
 
 ## 1. Get a word-level transcript
 
-Reuse a word-level transcript that matches this exact recording. Otherwise transcribe with the kit default, local Whisper, then convert it to the kit format:
+Reuse a word-level transcript that matches this exact recording. Otherwise transcribe with the provider set in `kit.config.json`:
 
 ```bash
-npm run transcribe -- <video>        # local Whisper, language from kit.config.json, writes <video>.raw.json
+npm run transcribe -- raw.mp4 --out raw.json   # provider and language from kit.config.json
 ```
 
-ElevenLabs Scribe is the optional paid path; it uploads audio and spends credits, so get approval first. It runs through the ElevenLabs MCP when connected, else the API key: follow `docs/ELEVENLABS.md`. Read `docs/TOOLS-AND-API-KEYS.md` for the transcript format.
+With `provider: elevenlabs` and `elevenlabs.access` other than `api`, the command stops and names the routes: the ElevenLabs MCP, `--via api`, or `--via whisper`. ElevenLabs uploads the audio and spends credits, so get approval first and follow `docs/ELEVENLABS.md`. Whisper runs locally and is free. Read `docs/TOOLS-AND-API-KEYS.md` for the transcript format.
 
 Done when: `raw.json` holds `words: [{ text, start, end }]` on the timeline of `raw.mp4`.
 

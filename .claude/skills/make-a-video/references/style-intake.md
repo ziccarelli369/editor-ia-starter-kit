@@ -33,7 +33,7 @@ Keep accent discipline tight. MOTION_PHILOSOPHY §0 Law 7: ≤5 symbolic colors 
 
 Variations allowed: Space Grotesk or Geist for a tech feel, Instrument Serif for editorial, Bebas Neue for impact. **One display family plus one mono.** Two sans-serifs in the same piece almost always looks wrong.
 
-### Textures (always on, even with custom palette)
+### Textures (MOTION_PHILOSOPHY look; skip them when the user or the brand sets another style)
 
 - Perspective grid floor (low-opacity lines)
 - Vignette layer on top
@@ -119,10 +119,10 @@ Every composition in Gate 6 pulls from this file. It's the project's single sour
 
 Even when the user chooses a fully custom palette, keep these MOTION_PHILOSOPHY principles. They're aesthetic-agnostic:
 
-- 1–2 second scenes in the body of the video
+- Scene lengths from the brief's pacing tier
 - One idea per beat
 - ≤5 symbolic colors, each with a named meaning
-- Grid / vignette / grain texture on every scene
+- Grid / vignette / grain texture on every scene, when the video uses the MOTION_PHILOSOPHY look
 - Motion-blur transitions (whip-pans, morphs) — never hard cuts
 - Hold the outro 4–6 seconds
 - At least one visual callback (element that returns later)

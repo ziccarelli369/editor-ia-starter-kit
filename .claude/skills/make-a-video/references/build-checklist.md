@@ -25,7 +25,7 @@ Used by `/make-a-video` Gates 7 and 8. Run before any render and before telling 
 
 - [ ] Palette on-brief — no rogue colors, ≤5 symbolic hues
 - [ ] Typography on-brief — only the fonts declared in `assets/style-profile.md`
-- [ ] Grid / vignette / grain texture present on every scene (or on the full-composition background)
+- [ ] Grid / vignette / grain texture present on every scene (or on the full-composition background) — MOTION_PHILOSOPHY look only
 - [ ] Ambient background composition on `data-track-index="0"` for full duration
 - [ ] Every scene transition is a *motion* transition (whip · morph · blur · recolor), not a hard fade
 - [ ] Outro holds 4–6 seconds

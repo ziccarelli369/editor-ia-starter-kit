@@ -98,7 +98,8 @@ Lint, validate, preview. Create a HANDOFF.md for multi-session continuity.
 
 ### Format
 
-- **Landscape**: 1920x1080 (default)
+- Use the size in the project's `meta.json` (`new-video` sets it). With no kit project, pick one:
+- **Landscape**: 1920x1080
 - **Portrait**: 1080x1920 (Instagram Stories, TikTok)
 - **Square**: 1080x1080 (Instagram feed)
 

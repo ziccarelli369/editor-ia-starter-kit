@@ -17,8 +17,8 @@ records the review. Otherwise return to the editing skill.
 `compositions/cover.html`: one frame at the project's width and height. The
 hero still (`ffmpeg -ss <t> -i <render> -frames:v 1 cover-frame.png`), the hook
 sentence in the brand's `--font-display`, logo bottom-right, brand tokens only.
-Render to `renders/cover.png` (`npx hyperframes render --format png`, or frame 0
-of a 1-second render).
+Render to `renders/cover.png`: render the cover for 1 second, then take frame 0
+with `ffmpeg` (`npx hyperframes render` has no `png` format).
 
 Done when `renders/cover.png` opens and the hook text is readable at phone size.
 
@@ -79,7 +79,7 @@ was not re-timed.
 Every review round goes to `staging/`, never to `outbox/`:
 
 ```sh
-node scripts/deliver.mjs <project-id> --stage --video renders/final.mp4 --cover renders/cover.png --caption renders/caption.txt --srt renders/subtitles.srt
+node scripts/deliver.mjs <project-id> --stage --video video-projects/<project-id>/renders/final.mp4 --cover video-projects/<project-id>/renders/cover.png --caption video-projects/<project-id>/renders/caption.txt --srt video-projects/<project-id>/renders/subtitles.aligned.srt
 ```
 
 The script picks the next version number and writes

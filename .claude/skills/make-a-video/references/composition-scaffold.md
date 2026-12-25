@@ -93,11 +93,13 @@ One persistent composition, bottom layer, full video duration.
 
 In `index.html`:
 ```html
-<template
+<div
+  id="ambient-bg-host"
+  data-composition-id="ambient-bg"
   data-composition-src="compositions/ambient-bg.html"
   data-start="0"
   data-duration="<total-seconds>"
-  data-track-index="0"></template>
+  data-track-index="0"></div>
 ```
 
 `compositions/ambient-bg.html` is its own sub-composition: grid + vignette + grain + slow drifts (breathing vignette, parallax grid). Uses the same scaffold pattern — scoped styles, IIFE, anchor tween.
