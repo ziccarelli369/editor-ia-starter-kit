@@ -11,6 +11,14 @@ The outbox is the end of every project.
 
 A reviewed final exists in `video-projects/<id>/renders/` and `VERIFY.md`
 records the review. Otherwise return to the editing skill.
+The stage step reads two lines from it, and refuses the video without them.
+The refusal prints `<id>`, which names that exact render:
+
+- `Picture <id>:` the frame times you looked at, and where the quality falls short of
+  the reference or the brief.
+- `Missing inputs <id>:` what the video lacks, such as presenter footage, or `none`.
+
+Look at the frames of each render, each format included. Tell the user both lines.
 
 ## 2. Cover
 
