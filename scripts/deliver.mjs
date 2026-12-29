@@ -8,6 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { resolve, dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mainCheckoutOf } from './lib/worktree.mjs';
+import { pictureReview } from './lib/picture-review.mjs';
 import { gateMessage, textGate } from './lib/text-gate.mjs';
 import { trash } from './lib/trash.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,6 +45,17 @@ if (stage) {
   const given = kinds.filter(k => opt(k));
   if (!given.length) throw new Error(`Nothing to stage. Give at least one of: ${kinds.map(k => `--${k}`).join(', ')}`);
   for (const k of given) if (!existsSync(opt(k))) throw new Error(`File not found for --${k}: ${opt(k)}`);
+  const review = opt('video') ? pictureReview(dirname(projectFile), opt('video')) : { ok: true, lines: [] };
+  if (!review.ok) {
+    throw new Error([
+      'Stage blocked: the picture of this render has no review.',
+      ...review.errors.map(e => `- ${e}`),
+      'Extract frames from the video, look at them beside the reference or the brief, then write in VERIFY.md:',
+      `Picture ${review.id}: <frame times you looked at, and where the quality falls short>`,
+      `Missing inputs ${review.id}: <what the video lacks, such as presenter footage, or none>`,
+      `${review.id} names this render. A new render needs a new review.`,
+    ].join('\n'));
+  }
   const re = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-v(\\d+)-`);
   const version = 1 + Math.max(0, ...staged.map(f => Number(f.match(re)?.[1] ?? 0)));
   mkdirSync(staging, { recursive: true });
@@ -53,6 +65,7 @@ if (stage) {
     return file;
   });
   console.log(`Staged ${name} v${version} in staging/${id}/: ${files.join(', ')}`);
+  for (const line of review.lines) console.log(`Tell the user. ${line}`);
   console.log(`Promote it after the user approves: node scripts/deliver.mjs ${id} --promote ${version}${opt('name') ? ` --name ${name}` : ''}`);
   process.exit(0);
 }

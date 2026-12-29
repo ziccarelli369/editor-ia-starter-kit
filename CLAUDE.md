@@ -144,6 +144,11 @@ checks: see `character-film`, Kit checks.
 Before a draft render run `node scripts/preflight.mjs <project>` and
 `npx hyperframes lint`. Review the draft in Studio (browser pane): hero frames,
 transition boundaries, audio joins. Record what you saw in `VERIFY.md`.
+Before you build, list each input the video needs and does not have, such as
+presenter footage, and tell the user. `deliver --stage` refuses a video until
+`VERIFY.md` has two lines for that exact render: `Picture <id>:` (the frame times
+you looked at, and where they fall short of the reference) and
+`Missing inputs <id>:`. The refusal prints the id.
 End `VERIFY.md` with an effort log of four numbers: the user's minutes (brief,
 notes, review), the review rounds, the paid cost, and the render minutes. Ask
 the user for their minutes; write `unknown` when they do not say.

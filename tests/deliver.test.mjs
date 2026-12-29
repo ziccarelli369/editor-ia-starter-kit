@@ -4,6 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { renderId } from '../scripts/lib/picture-review.mjs';
 const root = resolve(import.meta.dirname, '..');
 
 test('stage keeps every round; promote leaves one unversioned final per deliverable; clean empties staging only', () => {
@@ -15,7 +16,12 @@ test('stage keeps every round; promote leaves one unversioned final per delivera
     const project = join(kit, 'video-projects', id);
     mkdirSync(join(project, 'renders'), { recursive: true });
     writeFileSync(join(project, 'project.json'), JSON.stringify({ id, slug: 'demo', status: 'editing', deliverables: [] }));
-    const render = (f, text) => { writeFileSync(join(project, 'renders', f), text); return join(project, 'renders', f); };
+    const render = (f, text) => {
+      writeFileSync(join(project, 'renders', f), text);
+      const id = renderId(join(project, 'renders', f));
+      writeFileSync(join(project, 'VERIFY.md'), `Picture ${id}: 0.5 s and 3 s, clean\nMissing inputs ${id}: none\n`, { flag: 'a' });
+      return join(project, 'renders', f);
+    };
     const run = (script, ...args) => spawnSync(process.execPath, [join(kit, 'scripts', script), ...args], { encoding: 'utf8' });
     const ok = r => { assert.equal(r.status, 0, r.stdout + r.stderr); return r.stdout; };
     const outbox = () => readdirSync(join(kit, 'outbox', id)).sort();
@@ -44,6 +50,52 @@ test('stage keeps every round; promote leaves one unversioned final per delivera
     assert.deepEqual(readdirSync(join(kit, 'staging')), []);
     assert.deepEqual(outbox(), ['demo-cover.png', 'demo-video.mp4']);
     assert.equal(readdirSync(join(project, 'renders')).length, 6);
+  } finally {
+    rmSync(kit, { recursive: true, force: true });
+  }
+});
+
+test('stage refuses a video with no picture review of that render, and prints the review when it passes', () => {
+  const kit = mkdtempSync(join(tmpdir(), 'kit-review-'));
+  try {
+    for (const f of ['deliver.mjs', 'lib']) cpSync(join(root, 'scripts', f), join(kit, 'scripts', f), { recursive: true });
+    cpSync(join(root, 'kit.config.json'), join(kit, 'kit.config.json'));
+    const project = join(kit, 'video-projects', 'demo');
+    mkdirSync(project, { recursive: true });
+    writeFileSync(join(project, 'project.json'), JSON.stringify({ id: 'demo', slug: 'demo', deliverables: [] }));
+    const video = join(project, 'a.mp4');
+    const cover = join(project, 'a.png');
+    writeFileSync(video, 'v');
+    writeFileSync(cover, 'c');
+    const verify = join(project, 'VERIFY.md');
+    const stage = (...files) => spawnSync(process.execPath, [join(kit, 'scripts', 'deliver.mjs'), 'demo', '--stage', ...files], { encoding: 'utf8' });
+
+    const id = renderId(video);
+    const refused = (text, why) => {
+      writeFileSync(verify, text);
+      const r = stage('--video', video);
+      assert.notEqual(r.status, 0, text);
+      assert.match(r.stderr, why);
+    };
+    const first = stage('--video', video).stderr;
+    assert.match(first, new RegExp(`Picture ${id}: <frame times`));
+    refused('Codec h264, 30 fps, 12 s\n', /no "Picture \w+:" line/);
+    refused(first, /no "Picture \w+:" line/);
+    refused(`Picture ${id}: ok\nMissing inputs ${id}: none\n`, /names no frame time/);
+    refused(`Picture ${id}: 1 s, clean\n`, /no "Missing inputs \w+:" line/);
+    refused('Picture 00000000: 1 s, clean\nMissing inputs 00000000: none\n', /no "Picture \w+:" line/);
+    assert.ok(!existsSync(join(kit, 'staging')), 'a refused stage writes nothing');
+
+    const reviewed = `Picture 00000000: 1 s, clean\nPicture ${id}: 1 s, not finished\n- **Picture ${id}:** 1 s and 4 s, the hero is plain boxes\n- **Missing inputs ${id}**: presenter footage\n`;
+    writeFileSync(verify, reviewed);
+    const passed = stage('--video', video);
+    assert.equal(passed.status, 0, passed.stderr);
+    assert.match(passed.stdout, /Picture: 1 s and 4 s, the hero is plain boxes/);
+    assert.match(passed.stdout, /Missing inputs: presenter footage/);
+    writeFileSync(video, 'a second render');
+    refused(`${reviewed}Render minutes: 3\n`, /no "Picture \w+:" line/);
+    rmSync(verify);
+    assert.equal(stage('--cover', cover).status, 0, 'a cover alone needs no picture review');
   } finally {
     rmSync(kit, { recursive: true, force: true });
   }

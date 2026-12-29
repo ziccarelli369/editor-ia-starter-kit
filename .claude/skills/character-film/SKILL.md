@@ -83,7 +83,9 @@ writes the reason in `DESIGN.md`, and keeps going.
    accept (a written ruling in `DESIGN.md`). Route every OPEN item to an owner.
 5. **Fix rounds.** Run the round workflow in `fix` mode with the top three
    defects and every blocker. Repeat steps 4 and 5 until the critic lists no
-   blocker. When the film holds together, render a 1080p v1 as insurance and
+   blocker. Stop when two rounds in a row clear no blocker, or after round 6:
+   tell the user the approach does not reach the reference, and recommend
+   another. When the film holds together, render a 1080p v1 as insurance and
    send it to the user.
 6. **Final.** `python -B build.py --upto final`, then encode, then
    `verify_final.py`. Make each format its own composition: the 9:16 cut
